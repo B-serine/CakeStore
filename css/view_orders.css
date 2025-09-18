@@ -1,0 +1,361 @@
+:root {
+  --primary-color: #333333;
+  --secondary-color: #B76E79;
+  --bg-color: #ffe6ee;
+  --bg2-color: #ffdce8;
+  --heading-font: 'Playfair Display', serif;
+  --body-font: 'Lato', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body-font);
+  background: linear-gradient(135deg, var(--bg-color) 60%, var(--bg2-color) 100%);
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background: #fff;
+  border-right: 2px solid var(--secondary-color);
+  box-shadow: 2px 0 16px 0 rgba(183, 110, 121, 0.10);
+  padding: 2rem 1rem 1rem 1rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  
+}
+
+.sidebar-title {
+  font-family: var(--heading-font);
+  color: var(--secondary-color);
+  font-size: 2rem;
+  margin-bottom: 5rem;
+  letter-spacing: 1px;
+  text-shadow: 1px 2px 8px #ffdce8;
+  align-self: center;
+}
+
+.sidebar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.sidebar-item {
+  margin-bottom: 3rem;
+  width: 80%;
+  align-items: center;
+}
+
+.sidebar-link {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  background: var(--bg2-color);
+  color: var(--primary-color);
+  font-family: var(--body-font);
+  font-size: 1.1rem;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 4px 0 rgba(183, 110, 121, 0.08);
+}
+
+.sidebar-link:hover,
+.sidebar-link:focus {
+  background: linear-gradient(90deg, var(--secondary-color) 60%, var(--bg2-color) 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px 0 rgba(183, 110, 121, 0.13);
+  outline: none;
+}
+@media (max-width: 700px) {
+  .sidebar {
+    width: 100vw;
+    height: auto;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    padding: 1rem 0.5rem;
+    border-right: none;
+    border-bottom: 2px solid var(--secondary-color);
+  }
+  .sidebar-title {
+    font-size: 1.3rem;
+    margin-bottom: 0;
+    margin-right: 1.5rem;
+  }
+  .sidebar-list {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+  }
+  .sidebar-item {
+    margin-bottom: 0;
+    margin-right: 0.7rem;
+  }
+  .sidebar-link {
+    padding: 0.5rem 0.8rem;
+    font-size: 1rem;
+  }
+
+  /* This rule is now correctly inside the media query */
+  .dash_img {
+    visibility: hidden;
+  }
+
+}
+
+.dash_img {
+  display: block;
+  margin: 2rem auto 0 auto;
+  width: 80%;
+  max-width: 160px;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px 0 rgba(183, 110, 121, 0.18);
+  border: 2.5px solid var(--secondary-color);
+  background: var(--bg2-color);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dash_img:hover {
+  transform: scale(1.05) rotate(-2deg);
+  box-shadow: 0 8px 32px 0 rgba(183, 110, 121, 0.25);
+}
+.logout-btn {
+  margin-top: 2rem;
+  background: linear-gradient(90deg, #fea7b4 60%, var(--secondary-color) 100%);
+  color: #fff !important;
+  font-weight: bold;
+  border: none;
+  text-align: center;
+  box-shadow: 0 2px 8px 0 rgba(183, 110, 121, 0.10);
+  transition: background 0.2s, color 0.2s;
+  position: absolute;
+  top:0;
+  right:0.5rem;
+  width: 5rem;
+
+}
+
+.logout-btn:hover {
+  background: linear-gradient(90deg, var(--secondary-color) 60%, #ffb6c1 100%);
+  color: var(--primary-color) !important;
+}
+
+@media (max-width: 1150px) {
+.sidebar {
+  width: 170px;
+}
+
+}@media (max-width: 768px) {
+ 
+    .sidebar {
+        width: 100%;
+        position: relative;
+    }
+    .dash_img {
+        display: none; /* Hide these to clean up the mobile header */
+    }
+    .logout-btn {
+
+  position: absolute;
+  top:-1rem;
+  right:1rem;
+  width: 5rem;
+  z-index: 10;
+
+}
+
+    .sidebar-list {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        width:30%;
+    }
+    .sidebar-item {
+        margin: 0.5rem;
+    }
+    .sidebar-link {
+        font-size: 0.9rem;
+    }
+}
+
+.table-container {
+    max-width: 90%;
+    margin-top: 2rem;
+}
+
+.table-container h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+th, td {
+    text-align: left;
+    padding: 1rem;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #f5f5f5;
+    color: #333;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* Styles for table rows based on status */
+.order-pending {
+    background-color: #fff;
+}
+
+.order-done {
+    background-color: #d6f7e4; /* Light green for completed orders */
+    opacity: 0.7;
+}
+
+.order-pending:hover {
+    background-color: #f1f1f1;
+}
+
+.order-done:hover {
+    background-color: #e0f2e5;
+}
+
+/* Status cell styling */
+.status-cell {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.order-pending .status-cell {
+    color: #c0392b; /* Dark red */
+}
+
+.order-done .status-cell {
+    color: #27ae60; /* Dark green */
+}
+
+/* Item cell with image and text */
+.item-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.item-cell img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+/* Action button styling */
+.action-btn {
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+}
+
+.action-btn:hover {
+    background-color: #27ae60;
+}
+
+/* Media Queries for responsiveness */
+@media (max-width: 1150px) {
+    table, thead, tbody, th, td, tr { 
+        display: block; 
+    }
+    thead {
+        display: none;
+    }
+    tr {
+        margin-bottom: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 1rem;
+    }
+    td {
+        border: none;
+        border-bottom: 1px solid #eee;
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+        white-space: normal;
+    }
+    td:last-child {
+        border-bottom: none;
+    }
+    td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: 45%;
+        padding-left: 1rem;
+        font-weight: bold;
+        text-align: left;
+        color: #555;
+    }
+    .item-cell {
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+    }
+    .item-cell img {
+        margin-bottom: 5px;
+    }
+}/* Fix the main layout */
+body {
+    display: flex;
+    margin: 0;
+}
+
+.table-container {
+    flex-grow: 1; /* Makes the table container take up all available horizontal space */
+    padding: 20px;
+    margin-left: 250px; /* Adjust this value to match your sidebar width */
+    max-width: calc(100% - 250px); /* Ensures it doesn't overflow */
+    box-sizing: border-box; /* Includes padding in the element's total width and height */
+}
+
+/* Style for the table */
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden; /* Ensures rounded corners on the table */
+}
+
+/* Style for cells */
+.table-container th, .table-container td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}

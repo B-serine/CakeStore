@@ -1,0 +1,188 @@
+body{
+overflow-x: hidden;
+}
+.table-container {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.05);
+            max-width: 85%;
+            margin: 2rem auto;
+            border: 1px solid var(--bg2-color);
+            margin-top: 6rem;
+            margin-right:5rem;
+            margin-left: 20%; /* Adjust margin to account for sidebar */
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--body-font);
+        }
+        
+        th, td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--bg-color);
+            color: var(--secondary-color);
+            font-family: var(--heading-font);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+        
+        tr:nth-child(even) {
+            background-color: var(--bg2-color);
+        }
+        
+        tr:hover {
+            background-color: #f7e1e6;
+        }
+        
+        td img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        
+        .table-actions a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .table-actions a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive adjustments */
+          @media (max-width: 1400px) {
+.table-container {
+
+            margin-right:0.3em;
+            margin-left: 25%;
+        }
+
+          }
+        @media (max-width: 1150px) {
+            .table-container {
+                margin-left: 25%;
+                 margin-right:1rem;
+                
+            }
+            .sidebar {
+  width: 170px;
+}
+        }
+     
+
+        @media (max-width: 768px) {
+            .table-container {
+                max-width: 95%;
+                margin-left: 4rem;
+                margin-top: 3rem;
+            }
+           
+            .table-container, .form-container {
+                margin-left: auto;
+                margin-top: 3rem;
+            }
+                     .sidebar {
+  width: 100%;
+}
+        }
+        @media (max-width: 1150px) {
+    .sidebar {
+        width: 170px;
+    }
+    .table-container {
+        max-width: 95%; /* Change from fixed margin to max-width */
+        margin-left: 200px; /* Adjust to match the new sidebar width */
+        margin-right: 1rem;
+    }
+    /* === This is the key change for stacking the rows === */
+    table, thead, tbody, th, td, tr { 
+        display: block; 
+    }
+
+    thead {
+        display: none; /* Hide the main table header */
+    }
+
+    tr {
+        margin-bottom: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 1rem; /* Add padding for a better look */
+    }
+
+    td {
+        border: none;
+        border-bottom: 1px solid #eee;
+        position: relative;
+        padding-left: 50%; /* Make space for the new "label" */
+        text-align: right; /* Align the content to the right */
+        white-space: normal;
+    }
+
+    td:last-child {
+        border-bottom: none; /* Remove the bottom border on the last cell of each block */
+    }
+
+    /* Create the pseudo-element for the "header" */
+    td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px; /* Position it correctly */
+        width: 45%;
+        padding-left: 1rem;
+        font-weight: bold;
+        text-align: left;
+        color: var(--secondary-color);
+    }
+}
+
+/* For even smaller screens, like phones */
+@media (max-width: 768px) {
+    .table-container {
+        max-width: 95%;
+        margin-left: auto; /* Center the container */
+        margin-right: auto;
+        margin-top: 3rem;
+    }
+    .sidebar {
+        width: 100%;
+        position: relative;
+    }
+    .dash_img {
+        display: none; /* Hide these to clean up the mobile header */
+    }
+    .logout-btn {
+
+  position: absolute;
+  top:-1rem;
+  right:1rem;
+  width: 5rem;
+  z-index: 10;
+
+}
+
+    .sidebar-list {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        width:30%;
+    }
+    .sidebar-item {
+        margin: 0.5rem;
+    }
+    .sidebar-link {
+        font-size: 0.9rem;
+    }
+}

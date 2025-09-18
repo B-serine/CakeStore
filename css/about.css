@@ -1,0 +1,182 @@
+/* Ensure global variables are imported or defined if this is a standalone file */
+:root {
+  --primary-color: #333333;
+  --secondary-color: #B76E79;
+  --bg-color: #ffe6ee;
+  --bg2-color: #ffdce8;
+  --heading-font: 'Playfair Display', serif;
+  --body-font: 'Lato', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-color) 60%, var(--bg2-color) 100%);
+    color: var(--primary-color);
+    line-height: 1.6;
+    margin: 0; /* Ensure no default body margin */
+}
+
+/* Main content area padding */
+.about-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    padding-top: 80px; /* Space for fixed navbar */
+}
+
+/* Hero Section */
+.about-hero {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    padding: 3rem;
+    margin-bottom: 4rem;
+    gap: 3rem;
+}
+
+.hero-text {
+    flex: 1; /* Allows text to grow */
+    text-align: center;
+}
+
+.hero-title {
+    font-family: var(--heading-font);
+    font-size: 3.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+    text-shadow: 1px 1px 6px var(--bg2-color);
+}
+
+.hero-description {
+    font-family: var(--body-font);
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--primary-color);
+    max-width: 600px; /* Keep text readable */
+    margin: 0 auto;
+}
+
+.hero-image {
+    flex: 1; /* Allows image to grow */
+    max-width: 450px; /* Max size for image */
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.hero-image:hover {
+    transform: scale(1.02);
+}
+
+/* General About Section */
+.about-section {
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    /* Changed to column to make title span full width */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section-title {
+    font-family: var(--heading-font);
+    font-size: 2.8rem;
+    color: var(--secondary-color);
+    text-align: center;
+    margin-bottom: 2rem; /* Space below title */
+    text-shadow: 1px 1px 4px var(--bg2-color);
+    width: 100%; /* Ensure title takes full available width */
+}
+
+.section-body {
+    display: flex; /* This now controls the layout of text and image */
+    align-items: center;
+    gap: 2.5rem;
+    width: 100%; /* Take full width of parent section */
+    justify-content: center; /* Center if items don't fill space */
+}
+
+.about-section.reverse-layout .section-body {
+    flex-direction: row-reverse; /* Swap order for reverse layout */
+}
+
+.text-block {
+    flex: 1; /* Allows text block to grow */
+    max-width: 600px; /* Optional: Limit text block width for readability */
+}
+
+.text-block p {
+    font-family: var(--body-font);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    line-height: 1.7;
+}
+
+.section-image {
+    flex: 1; /* Allows image to grow */
+    max-width: 400px; /* Max size for image */
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.section-image:hover {
+    transform: scale(1.03);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+    .about-hero, .section-body {
+        flex-direction: column; /* Stack elements vertically */
+        text-align: center;
+    }
+    .about-section.reverse-layout .section-body {
+        flex-direction: column; /* Ensure it also stacks */
+    }
+    .hero-image, .section-image {
+        max-width: 80%; /* Adjust image size */
+        margin-top: 1.5rem;
+    }
+    .hero-text, .text-block {
+        text-align: center;
+    }
+    .hero-title {
+        font-size: 3rem;
+    }
+    .section-title {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-content {
+        padding: 1rem;
+        padding-top: 70px;
+    }
+    .about-hero {
+        padding: 2rem;
+        margin-bottom: 3rem;
+    }
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    .hero-description, .text-block p {
+        font-size: 1rem;
+    }
+    .about-section {
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    .section-title {
+        font-size: 1.8rem;
+    }
+    .hero-image, .section-image {
+        max-width: 100%;
+    }
+}
