@@ -29,24 +29,6 @@ It features a customer-facing storefront where users can browse cakes, add items
 - **Database:** MySQL (phpMyAdmin)
 
 
----
-
-## database table:
-
-<img width="1316" height="375" alt="image" src="https://github.com/user-attachments/assets/a5f45621-4b80-4227-919b-6f741a3f09ba" />
-
-### cake table
-
-<img width="1316" height="375" alt="image" src="https://github.com/user-attachments/assets/92f0bf71-b1b2-4ae9-b116-02f697aa790a" />
-
-### orders table
-
-<img width="1316" height="375" alt="image" src="https://github.com/user-attachments/assets/bfd86890-71f9-4e87-80b9-4d63c300eb6d" />
-
-### users table
-
-<img width="1316" height="375" alt="image" src="https://github.com/user-attachments/assets/ab0fc865-0cce-4b4b-a2c3-f7630999199e" />
-
 
 ## website :
 
